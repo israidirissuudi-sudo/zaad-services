@@ -1,63 +1,185 @@
-<!DOCTYPE html>
-<html lang="so">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAAD Mobile Money</title>
-  <link rel="stylesheet" href="style.css">
-</head>
 <body>
+
   <main class="phone">
+    <div class="camera"></div>
+
     <div class="screen">
-      <div class="status">9:41 ●●●</div>
-      <h1>ZAAD</h1>
-      <p class="subtitle">Mobile Money</p>
+      <div class="status">
+        <span>9:41</span>
+        <span>●●●  WiFi  🔋</span>
+      </div>
 
-      <section id="menu">
-        <h2>Ku soo dhowow ZAAD</h2>
-        <button onclick="showSend()">1. Dir Lacag</button>
-        <button onclick="showBalance()">2. Haraaga</button>
-        <button onclick="showHelp()">3. Caawimaad</button>
+      <header class="app-header">
+        <h1>ZAAD</h1>
+        <p>Mobile Money Services</p>
+      </header>
+
+      <section id="home" class="page">
+        <div class="welcome">
+          <p>Ku soo dhowow</p>
+          <h2>ZAAD Services</h2>
+          <span>Dooro adeegga aad rabto</span>
+        </div>
+
+        <div class="balance-card">
+          <span>Haraagaaga (Demo)</span>
+          <h2>$250.00</h2>
+          <small>USD Account</small>
+        </div>
+
+        <h3>Adeegyada ZAAD</h3>
+
+        <div class="services">
+          <button class="service" data-page="send">
+            <span>💸</span><b>1. Dir Lacag</b>
+          </button>
+          <button class="service" data-page="balance">
+            <span>💰</span><b>2. Haraaga</b>
+          </button>
+          <button class="service" data-page="airtime">
+            <span>📱</span><b>3. Ku Shubo</b>
+          </button>
+          <button class="service" data-page="merchant">
+            <span>🏪</span><b>4. Bixi Lacag</b>
+          </button>
+          <button class="service" data-page="bills">
+            <span>🧾</span><b>5. Bixi Biil</b>
+          </button>
+          <button class="service" data-page="history">
+            <span>📜</span><b>6. Taariikh</b>
+          </button>
+          <button class="service" data-page="request">
+            <span>👥</span><b>7. Codso Lacag</b>
+          </button>
+          <button class="service" data-page="pin">
+            <span>🔐</span><b>8. Bedel PIN</b>
+          </button>
+          <button class="service" data-page="help">
+            <span>☎️</span><b>9. Caawimaad</b>
+          </button>
+        </div>
       </section>
 
-      <section id="send" hidden>
-        <h2>Dir Lacag</h2>
-        <label>Lambarka qofka</label>
-        <input id="phoneNumber" type="tel" placeholder="63XXXXXXX">
-        <label>Lacagta ($)</label>
-        <input id="amount" type="number" placeholder="Geli lacagta">
-        <button onclick="confirmSend()">Continue</button>
-        <button class="back" onclick="home()">Back</button>
+      <section id="send" class="page" hidden>
+        <h2>💸 Dir Lacag</h2>
+        <p class="description">Geli faahfaahinta qofka aad lacagta u dirayso.</p>
+        <form class="service-form" data-title="Dir Lacag">
+          <label>Lambarka telefoonka</label>
+          <input type="tel" name="phone" placeholder="63XXXXXXX" required pattern="[0-9]{9}">
+          <label>Lacagta ($)</label>
+          <input type="number" name="amount" placeholder="Tusaale: 10" min="0.01" step="0.01" required>
+          <label>Faahfaahin (ikhtiyaari)</label>
+          <input type="text" name="note" placeholder="Qor faahfaahin">
+          <button type="submit">Sii wad</button>
+        </form>
+        <button class="back" data-home>← Dib u noqo</button>
       </section>
 
-      <section id="confirm" hidden>
-        <h2>Xaqiiji Dirista</h2>
-        <p id="details"></p>
-        <button onclick="success()">Confirm</button>
-        <button class="back" onclick="home()">Cancel</button>
+      <section id="balance" class="page" hidden>
+        <h2>💰 Haraagaaga</h2>
+        <div class="balance-card">
+          <span>Haraaga (Demo)</span>
+          <h2>$250.00</h2>
+          <small>USD Account</small>
+        </div>
+        <p class="description">Tani waa lacag tusaale ah, ma aha haraaga account dhab ah.</p>
+        <button class="back" data-home>← Dib u noqo</button>
       </section>
 
-      <section id="success" hidden>
-        <h2>✅ Guul!</h2>
-        <p>Lacag dirista tusaalaha ah waa la dhammeeyey.</p>
-        <button onclick="home()">Home</button>
+      <section id="airtime" class="page" hidden>
+        <h2>📱 Ku Shubo</h2>
+        <p class="description">Tijaabi ku shubashada telefoonka.</p>
+        <form class="service-form" data-title="Ku Shubo">
+          <label>Lambarka telefoonka</label>
+          <input type="tel" name="phone" placeholder="63XXXXXXX" required pattern="[0-9]{9}">
+          <label>Lacagta ($)</label>
+          <input type="number" name="amount" placeholder="Geli lacagta" min="0.01" step="0.01" required>
+          <button type="submit">Ku shubo</button>
+        </form>
+        <button class="back" data-home>← Dib u noqo</button>
       </section>
 
-      <section id="balance" hidden>
-        <h2>Haraaga</h2>
-        <p>$250.00 (Tusaale)</p>
-        <button onclick="home()">Back</button>
+      <section id="merchant" class="page" hidden>
+        <h2>🏪 Bixi Lacag</h2>
+        <form class="service-form" data-title="Bixi Lacag">
+          <label>Merchant Code</label>
+          <input type="text" name="phone" placeholder="Geli code-ka ganacsiga" required>
+          <label>Lacagta ($)</label>
+          <input type="number" name="amount" placeholder="Geli lacagta" min="0.01" step="0.01" required>
+          <button type="submit">Sii wad</button>
+        </form>
+        <button class="back" data-home>← Dib u noqo</button>
       </section>
 
-      <section id="help" hidden>
-        <h2>Caawimaad</h2>
-        <p>ZAAD Mobile Money Demo</p>
-        <button onclick="home()">Back</button>
+      <section id="bills" class="page" hidden>
+        <h2>🧾 Bixi Biil</h2>
+        <form class="service-form" data-title="Bixi Biil">
+          <label>Nooca biilka</label>
+          <select name="type" required>
+            <option value="">Dooro biilka</option>
+            <option>Koronto</option>
+            <option>Biyo</option>
+            <option>Internet</option>
+            <option>Waxbarasho</option>
+          </select>
+          <label>Account Number</label>
+          <input type="text" name="phone" placeholder="Geli account number" required>
+          <label>Lacagta ($)</label>
+          <input type="number" name="amount" placeholder="Geli lacagta" min="0.01" step="0.01" required>
+          <button type="submit">Bixi Biilka</button>
+        </form>
+        <button class="back" data-home>← Dib u noqo</button>
       </section>
 
-      <p class="demo">DEMO ONLY — Ma aha lacag-dirid dhab ah</p>
+      <section id="history" class="page" hidden>
+        <h2>📜 Taariikhda</h2>
+        <p class="description">Transactions-ka demo-ga.</p>
+        <div id="transactions">
+          <p class="empty">Weli wax transaction ah ma jiro.</p>
+        </div>
+        <button class="back" data-home>← Dib u noqo</button>
+      </section>
+
+      <section id="request" class="page" hidden>
+        <h2>👥 Codso Lacag</h2>
+        <form class="service-form" data-title="Codso Lacag">
+          <label>Lambarka qofka</label>
+          <input type="tel" name="phone" placeholder="63XXXXXXX" required pattern="[0-9]{9}">
+          <label>Lacagta ($)</label>
+          <input type="number" name="amount" placeholder="Geli lacagta" min="0.01" step="0.01" required>
+          <button type="submit">Dir Codsiga</button>
+        </form>
+        <button class="back" data-home>← Dib u noqo</button>
+      </section>
+
+      <section id="pin" class="page" hidden>
+        <h2>🔐 Bedel PIN</h2>
+        <p class="description">Qaybtani waa tusaale muuqaal ah oo keliya.</p>
+        <p>Bedelka PIN-ka dhabta ah lagama samayn karo demo-kan. Ha gelin PIN-kaaga dhabta ah.</p>
+        <button id="pinDemo">Tijaabi</button>
+        <button class="back" data-home>← Dib u noqo</button>
+      </section>
+
+      <section id="help" class="page" hidden>
+        <h2>☎️ Caawimaad</h2>
+        <div class="help-card">
+          <p><b>ZAAD Mobile Money Demo</b></p>
+          <p>Ku soo dhowow qaybta caawimaadda.</p>
+          <p>Dooro adeegga aad rabto inaad tijaabiso.</p>
+          <p>Demo: ma jiro xiriir lacag-bixin dhab ah.</p>
+        </div>
+        <button class="back" data-home>← Dib u noqo</button>
+      </section>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <footer class="app-footer">
+        <span>ZAAD Mobile Money</span>
+        <small>DEMO ONLY • 2026</small>
+      </footer>
     </div>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
