@@ -1,59 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>ZAAD Services</title>
-
+  <title>ZAAD Services App</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <div class="app">
+  <header>
+    <h1>ZAAD SERVICES</h1>
+    <p>Your Money, Your Freedom</p>
+  </header>
 
-    <header>
-      <h1>ZAAD SERVICES</h1>
-      <p>Welcome to ZAAD</p>
-    </header>
+  <main class="container">
+    <div class="phone">
+      <div class="notch"></div>
 
-    <section class="balance">
-      <h3>My Balance</h3>
-      <h2 id="balance">$1000.00</h2>
-      <button onclick="checkBalance()">Check Balance</button>
-    </section>
+      <div class="screen">
+        <div class="top">
+          <h2>ZAAD</h2>
+          <span>● ● ●</span>
+        </div>
 
-    <h2 class="heading">Choose Your Service</h2>
+        <p class="welcome">Welcome Back!</p>
 
-    <div class="services">
-      <button onclick="showSendMoney()">Send Money</button>
-      <button onclick="buyAirtime()">Buy Airtime</button>
-      <button onclick="payBill()">Pay Bill</button>
-      <button onclick="showHistory()">Transaction History</button>
+        <div class="balance">
+          <p>Available Balance</p>
+          <h1>$ 2,450.00</h1>
+          <span>USD Account</span>
+        </div>
+
+        <h3>Quick Services</h3>
+
+        <div class="services">
+          <div class="service">💸<p>Send Money</p></div>
+          <div class="service">📱<p>Airtime</p></div>
+          <div class="service">💳<p>Payments</p></div>
+          <div class="service">📊<p>History</p></div>
+        </div>
+
+        <h3>Recent Transactions</h3>
+
+        <div class="transaction">
+          <span>🛍️ Shopping</span>
+          <strong>-$25.00</strong>
+        </div>
+
+        <div class="transaction">
+          <span>💰 Received Money</span>
+          <strong class="green">+$100.00</strong>
+        </div>
+
+        <div class="transaction">
+          <span>📱 Airtime</span>
+          <strong>-$5.00</strong>
+        </div>
+
+        <nav>
+          <span>🏠<small>Home</small></span>
+          <span>💸<small>Send</small></span>
+          <span>📋<small>History</small></span>
+          <span>👤<small>Profile</small></span>
+        </nav>
+      </div>
     </div>
+  </main>
 
-    <section id="send-section" class="form-section">
-      <h2>Send Money</h2>
-
-      <label>Phone Number</label>
-      <input type="tel" id="phone" placeholder="Enter phone number">
-
-      <label>Amount ($)</label>
-      <input type="number" id="amount" placeholder="Enter amount">
-
-      <button onclick="sendMoney()">Send Now</button>
-    </section>
-
-    <section id="history-section" class="form-section">
-      <h2>Transaction History</h2>
-      <ul id="history"></ul>
-    </section>
-
-  </div>
-
-  <script src="script.js"></script>
+  <footer>
+    <p>© 2026 ZAAD Services. All Rights Reserved.</p>
+  </footer>
 
 </body>
 </html>
