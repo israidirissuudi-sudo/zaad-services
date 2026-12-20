@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ZAAD Services</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <header>
+      <h1>ZAAD SERVICES</h1>
+      <p>Welcome to ZAAD</p>
+    </header>
+
+    <section class="balance">
+      <h3>My Balance</h3>
+      <h2 id="balance">$1000.00</h2>
+      <button onclick="checkBalance()">Check Balance</button>
+    </section>
+
+    <h2 class="heading">Choose Your Service</h2>
+
+    <div class="services">
+      <button onclick="showSendMoney()">Send Money</button>
+      <button onclick="buyAirtime()">Buy Airtime</button>
+      <button onclick="payBill()">Pay Bill</button>
+      <button onclick="showHistory()">Transaction History</button>
+    </div>
+
+    <section id="send-section" class="form-section">
+      <h2>Send Money</h2>
+
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter phone number">
+
+      <label>Amount ($)</label>
+      <input type="number" id="amount" placeholder="Enter amount">
+
+      <button onclick="sendMoney()">Send Now</button>
+    </section>
+
+    <section id="history-section" class="form-section">
+      <h2>Transaction History</h2>
+      <ul id="history"></ul>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
