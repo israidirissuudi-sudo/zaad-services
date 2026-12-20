@@ -1,75 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="so">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAAD Services App</title>
+  <title>ZAAD Mobile Money</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="phone">
+    <div class="screen">
+      <div class="status">9:41 ●●●</div>
+      <h1>ZAAD</h1>
+      <p class="subtitle">Mobile Money</p>
 
-  <header>
-    <h1>ZAAD SERVICES</h1>
-    <p>Your Money, Your Freedom</p>
-  </header>
+      <section id="menu">
+        <h2>Ku soo dhowow ZAAD</h2>
+        <button onclick="showSend()">1. Dir Lacag</button>
+        <button onclick="showBalance()">2. Haraaga</button>
+        <button onclick="showHelp()">3. Caawimaad</button>
+      </section>
 
-  <main class="container">
-    <div class="phone">
-      <div class="notch"></div>
+      <section id="send" hidden>
+        <h2>Dir Lacag</h2>
+        <label>Lambarka qofka</label>
+        <input id="phoneNumber" type="tel" placeholder="63XXXXXXX">
+        <label>Lacagta ($)</label>
+        <input id="amount" type="number" placeholder="Geli lacagta">
+        <button onclick="confirmSend()">Continue</button>
+        <button class="back" onclick="home()">Back</button>
+      </section>
 
-      <div class="screen">
-        <div class="top">
-          <h2>ZAAD</h2>
-          <span>● ● ●</span>
-        </div>
+      <section id="confirm" hidden>
+        <h2>Xaqiiji Dirista</h2>
+        <p id="details"></p>
+        <button onclick="success()">Confirm</button>
+        <button class="back" onclick="home()">Cancel</button>
+      </section>
 
-        <p class="welcome">Welcome Back!</p>
+      <section id="success" hidden>
+        <h2>✅ Guul!</h2>
+        <p>Lacag dirista tusaalaha ah waa la dhammeeyey.</p>
+        <button onclick="home()">Home</button>
+      </section>
 
-        <div class="balance">
-          <p>Available Balance</p>
-          <h1>$ 2,450.00</h1>
-          <span>USD Account</span>
-        </div>
+      <section id="balance" hidden>
+        <h2>Haraaga</h2>
+        <p>$250.00 (Tusaale)</p>
+        <button onclick="home()">Back</button>
+      </section>
 
-        <h3>Quick Services</h3>
+      <section id="help" hidden>
+        <h2>Caawimaad</h2>
+        <p>ZAAD Mobile Money Demo</p>
+        <button onclick="home()">Back</button>
+      </section>
 
-        <div class="services">
-          <div class="service">💸<p>Send Money</p></div>
-          <div class="service">📱<p>Airtime</p></div>
-          <div class="service">💳<p>Payments</p></div>
-          <div class="service">📊<p>History</p></div>
-        </div>
-
-        <h3>Recent Transactions</h3>
-
-        <div class="transaction">
-          <span>🛍️ Shopping</span>
-          <strong>-$25.00</strong>
-        </div>
-
-        <div class="transaction">
-          <span>💰 Received Money</span>
-          <strong class="green">+$100.00</strong>
-        </div>
-
-        <div class="transaction">
-          <span>📱 Airtime</span>
-          <strong>-$5.00</strong>
-        </div>
-
-        <nav>
-          <span>🏠<small>Home</small></span>
-          <span>💸<small>Send</small></span>
-          <span>📋<small>History</small></span>
-          <span>👤<small>Profile</small></span>
-        </nav>
-      </div>
+      <p class="demo">DEMO ONLY — Ma aha lacag-dirid dhab ah</p>
     </div>
   </main>
-
-  <footer>
-    <p>© 2026 ZAAD Services. All Rights Reserved.</p>
-  </footer>
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
