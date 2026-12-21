@@ -1,51 +1,480 @@
 <!DOCTYPE html>
 <html lang="so">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAAD USSD Demo</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAAD Mobile Money</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 10px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e8eeee;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+.phone {
+  width: 370px;
+  max-width: 100%;
+  min-height: 720px;
+  background: white;
+  border: 8px solid #202020;
+  border-radius: 38px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px #0003;
+}
+
+.notch {
+  width: 110px;
+  height: 18px;
+  background: #202020;
+  border-radius: 0 0 15px 15px;
+  margin: auto;
+}
+
+header {
+  background: #008c50;
+  color: white;
+  padding: 12px 18px 22px;
+  text-align: center;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+header h1 {
+  font-size: 34px;
+  letter-spacing: 3px;
+  margin: 15px 0 3px;
+}
+
+header p {
+  margin: 5px;
+  font-size: 13px;
+}
+
+main {
+  padding: 17px;
+}
+
+.welcome {
+  font-size: 21px;
+  margin: 5px 0;
+}
+
+.intro {
+  font-size: 13px;
+  color: #777;
+}
+
+.balance {
+  background: linear-gradient(130deg, #008c50, #00b96b);
+  color: white;
+  padding: 18px;
+  border-radius: 15px;
+  margin: 18px 0;
+}
+
+.balance p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.balance h2 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 15px 0 20px;
+}
+
+.services button {
+  background: #f4faf6;
+  border: 1px solid #dce9e0;
+  border-radius: 12px;
+  min-height: 85px;
+  color: #008c50;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.services button span {
+  display: block;
+  color: #333;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.services button:hover {
+  background: #dff4e7;
+  border-color: #008c50;
+}
+
+.panel {
+  background: #f1f7f3;
+  border-radius: 13px;
+  padding: 15px;
+  min-height: 145px;
+}
+
+.panel h3 {
+  color: #008c50;
+  margin-top: 0;
+}
+
+#answer {
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-line;
+  min-height: 42px;
+}
+
+#ussdForm {
+  display: flex;
+  gap: 7px;
+}
+
+#userInput {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  outline-color: #008c50;
+}
+
+#ussdForm button {
+  background: #008c50;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+#back {
+  margin-top: 10px;
+  background: #555;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+#notice {
+  color: #c0392b;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 10px;
+  padding: 16px 5px;
+}
+
+@media(max-width: 390px) {
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  .phone {
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .notch {
+    display: none;
+  }
+}
+</style>
 </head>
+
 <body>
-  <main class="phone">
-    <div class="notch"></div>
-    <div class="status">9:41 <span>●●● ▰</span></div>
 
-    <header>
-      <h1>ZAAD</h1>
-      <p>Mobile Money Services</p>
-    </header>
+<div class="phone">
 
-    <section class="ussd">
-      <div class="network">ZAAD SERVICE</div>
-      <div id="screen" class="screen">
-        <h2>Ku soo dhowow ZAAD</h2>
-        <p>Dooro adeegga aad rabto:</p>
-        <div class="menu">
-          <p>1. Eeg Haraaga</p>
-          <p>2. Dir Lacag</p>
-          <p>3. Ku Shubo</p>
-          <p>4. Bixi Lacag</p>
-          <p>5. Bixi Biil</p>
-          <p>6. Taariikhda</p>
-          <p>7. Codso Lacag</p>
-          <p>8. Bedel PIN</p>
-          <p>9. Caawimaad</p>
-        </div>
-      </div>
+  <div class="notch"></div>
 
-      <form id="ussdForm">
-        <input id="answer" type="text" placeholder="Geli lambarka..." autocomplete="off">
-        <button type="submit">DIR</button>
-      </form>
+  <header>
+    <div class="status">
+      <span>9:41</span>
+      <span>●●● WiFi 🔋</span>
+    </div>
+    <h1>ZAAD</h1>
+    <p>Mobile Money Services</p>
+  </header>
 
-      <button id="back" class="back">← Dib u noqo</button>
-      <p id="notice" aria-live="polite"></p>
+  <main>
+
+    <h2 class="welcome">Ku soo dhowow</h2>
+    <p class="intro">Dooro adeegga aad rabto</p>
+
+    <section class="balance">
+      <p>Haraagaaga (Demo)</p>
+      <h2 id="balance">$250.00</h2>
+      <small>USD Account</small>
     </section>
 
-    <footer>ZAAD DEMO ONLY • 2026</footer>
+    <h3>Adeegyada ZAAD</h3>
+
+    <div class="services">
+      <button data-service="balance">💰<span>Haraaga</span></button>
+      <button data-service="send">💸<span>Dir Lacag</span></button>
+      <button data-service="topup">📱<span>Ku Shubo</span></button>
+      <button data-service="merchant">🏪<span>Ganacsi</span></button>
+      <button data-service="bills">💡<span>Bixi Biil</span></button>
+      <button data-service="history">📋<span>Taariikh</span></button>
+      <button data-service="request">📩<span>Lacag Codso</span></button>
+      <button data-service="pin">🔐<span>Beddel PIN</span></button>
+      <button data-service="help">❓<span>Caawimaad</span></button>
+    </div>
+
+    <section class="panel">
+      <h3>ZAAD Menu</h3>
+      <p id="answer">Fadlan dooro adeegga aad rabto.</p>
+
+      <form id="ussdForm">
+        <input id="userInput" type="text"
+          placeholder="Geli xogtaada..." autocomplete="off">
+        <button type="submit">Dir</button>
+      </form>
+
+      <button id="back">← Dib u noqo</button>
+      <p id="notice"></p>
+    </section>
+
   </main>
 
-  <script src="script.js"></script>
+  <footer>
+    ZAAD Demo App | Lacag dhab ah lama dirayo
+  </footer>
+
+</div>
+
+<script>
+const answer = document.getElementById("answer");
+const form = document.getElementById("ussdForm");
+const input = document.getElementById("userInput");
+const notice = document.getElementById("notice");
+const back = document.getElementById("back");
+
+let step = "";
+let phoneNumber = "";
+let amount = 0;
+let transactions = [];
+let demoBalance = 250;
+
+function show(message) {
+  answer.textContent = message;
+  input.value = "";
+  notice.textContent = "";
+}
+
+function menu() {
+  step = "";
+  show("Fadlan dooro adeegga aad rabto.");
+  input.placeholder = "Geli xogtaada...";
+}
+
+function start(service) {
+  notice.textContent = "";
+
+  if (service === "balance") {
+    step = "";
+    show("Haraagaaga waa $" + demoBalance.toFixed(2) + " USD (Demo).");
+  }
+
+  else if (service === "send") {
+    step = "sendPhone";
+    show("Geli lambarka qofka aad lacagta u dirayso:");
+  }
+
+  else if (service === "topup") {
+    step = "topupPhone";
+    show("Geli lambarka telefoonka aad ku shubanayso:");
+  }
+
+  else if (service === "merchant") {
+    step = "merchantNumber";
+    show("Geli lambarka ganacsadaha:");
+  }
+
+  else if (service === "bills") {
+    step = "billNumber";
+    show("Geli lambarka biilka:");
+  }
+
+  else if (service === "history") {
+    step = "";
+    show(transactions.length
+      ? transactions.join("\n")
+      : "Weli wax macaamil demo ah ma jiraan.");
+  }
+
+  else if (service === "request") {
+    step = "requestPhone";
+    show("Geli lambarka qofka aad lacagta ka codsanayso:");
+  }
+
+  else if (service === "pin") {
+    step = "newPin";
+    show("Geli PIN demo ah oo cusub (4 lambar):");
+  }
+
+  else if (service === "help") {
+    step = "";
+    show("ZAAD DEMO HELP\nHaraaga - Eeg lacagta\nDir Lacag - Lacag demo dir\nKu Shubo - Demo ku shubo\nGanacsi - Bixin demo\nBiil - Bixi biil demo\nTaariikh - Eeg macaamilka");
+  }
+}
+
+document.querySelectorAll("[data-service]").forEach(button => {
+  button.addEventListener("click", () => {
+    start(button.dataset.service);
+  });
+});
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const value = input.value.trim();
+
+  if (!value) {
+    notice.textContent = "Fadlan xog geli.";
+    return;
+  }
+
+  if (step === "sendPhone") {
+    if (!/^[0-9]{6,15}$/.test(value)) {
+      notice.textContent = "Geli lambar sax ah.";
+      return;
+    }
+
+    phoneNumber = value;
+    step = "sendAmount";
+    show("Geli lacagta aad rabto inaad dirto:");
+  }
+
+  else if (step === "sendAmount") {
+    amount = Number(value);
+
+    if (!Number.isFinite(amount) || amount <= 0 || amount > demoBalance) {
+      notice.textContent = "Geli lacag sax ah oo aan ka badnayn haraaga demo-ga.";
+      return;
+    }
+
+    step = "sendConfirm";
+    show("Dir $" + amount.toFixed(2) + " lambarka " +
+      phoneNumber + "?\nGeli 1 si aad u xaqiijiso ama 0 si aad u joojiso.");
+  }
+
+  else if (step === "sendConfirm") {
+    if (value === "1") {
+      demoBalance -= amount;
+      transactions.push("Diris demo: $" + amount.toFixed(2) +
+        " → " + phoneNumber);
+      document.getElementById("balance").textContent =
+        "$" + demoBalance.toFixed(2);
+      show("Waad ku guulaysatay demo-ga!\nLacag dhab ah lama dirin.");
+    } else if (value === "0") {
+      show("Dirista waa la joojiyey.");
+    } else {
+      notice.textContent = "Geli 1 ama 0.";
+      return;
+    }
+    step = "";
+  }
+
+  else if (step === "topupPhone") {
+    if (!/^[0-9]{6,15}$/.test(value)) {
+      notice.textContent = "Geli lambar sax ah.";
+      return;
+    }
+    phoneNumber = value;
+    step = "topupAmount";
+    show("Geli lacagta aad rabto inaad ku shubato:");
+  }
+
+  else if (step === "topupAmount") {
+    amount = Number(value);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      notice.textContent = "Geli lacag sax ah.";
+      return;
+    }
+    transactions.push("Ku shubasho demo: $" + amount.toFixed(2) +
+      " → " + phoneNumber);
+    show("Ku shubashada demo-ga waa la diiwaangeliyey.\nLacag dhab ah lama dirin.");
+    step = "";
+  }
+
+  else if (step === "merchantNumber" || step === "billNumber") {
+    phoneNumber = value;
+    step = "paymentAmount";
+    show("Geli lacagta aad rabto inaad bixiso:");
+  }
+
+  else if (step === "paymentAmount") {
+    amount = Number(value);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      notice.textContent = "Geli lacag sax ah.";
+      return;
+    }
+    transactions.push("Bixin demo: $" + amount.toFixed(2) +
+      " | Lambarka: " + phoneNumber);
+    show("Bixinta demo-ga waa la diiwaangeliyey.\nLacag dhab ah lama bixin.");
+    step = "";
+  }
+
+  else if (step === "requestPhone") {
+    if (!/^[0-9]{6,15}$/.test(value)) {
+      notice.textContent = "Geli lambar sax ah.";
+      return;
+    }
+    show("Codsiga lacagta demo-ga waa la sameeyey.\nLacag dhab ah lama codsan.");
+    step = "";
+  }
+
+  else if (step === "newPin") {
+    if (!/^[0-9]{4}$/.test(value)) {
+      notice.textContent = "PIN-ku waa inuu noqdaa 4 lambar.";
+      return;
+    }
+    show("PIN demo ah waa la beddelay.\nHa isticmaalin PIN-kaaga dhabta ah.");
+    step = "";
+  }
+
+  else {
+    show("Fadlan dooro adeeg kale.");
+    step = "";
+  }
+
+  input.value = "";
+});
+
+back.addEventListener("click", menu);
+
+menu();
+</script>
+
 </body>
 </html>
